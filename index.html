@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TectonPy - Discover</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body style="display: flex; flex-direction: column; min-height: 100vh;">
+    <header class="navbar">
+        <div class="logo">TECTON<span>PY</span></div>
+        <div class="user-box">
+            <label for="username-input">Display Name:</label>
+            <input type="text" id="username-input" placeholder="Enter username..." maxlength="16">
+        </div>
+    </header>
+
+    <main class="discover-container" style="flex: 1; width: 100%;">
+        <h2>Recommended For You</h2>
+        <div class="game-grid">
+            
+            <!-- Builder Sandbox -->
+            <div class="game-card">
+                <div class="game-thumb builder-bg">🧱</div>
+                <div class="game-info">
+                    <h3>Builder Sandbox</h3>
+                    <p class="player-stat">🟢 <span id="count-builder_sandbox">0</span> Playing</p>
+                    <button onclick="playGame('builder_sandbox')" class="play-btn">▶ Play</button>
+                </div>
+            </div>
+
+            <!-- Racer3D -->
+            <div class="game-card">
+                <div class="game-thumb racer-bg">🏎️</div>
+                <div class="game-info">
+                    <h3>Racer3D</h3>
+                    <p class="player-stat">🟢 <span id="count-racer3d">0</span> Playing</p>
+                    <button onclick="playGame('racer3d')" class="play-btn">▶ Play</button>
+                </div>
+            </div>
+
+            <!-- Sword Fight Simulator -->
+            <div class="game-card">
+                <div class="game-thumb sword-bg">⚔️</div>
+                <div class="game-info">
+                    <h3>Sword Fight Simulator</h3>
+                    <p class="player-stat">🟢 <span id="count-sword_fight">0</span> Playing</p>
+                    <button onclick="playGame('sword_fight')" class="play-btn">▶ Play</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer style="text-align: center; padding: 20px; background-color: #232527; border-top: 1px solid #393b3d; color: #bdbebe; font-size: 14px;">
+        &copy; 2026 TectonPy &mdash; Created by <strong>Jackson Wynkoop</strong>. All rights reserved.
+    </footer>
+
+    <script>
+        const socket = io();
+        const userInput = document.getElementById('username-input');
+
+        userInput.value = localStorage.getItem('tecton_user') || '';
+        userInput.addEventListener('input', () => {
+            localStorage.setItem('tecton_user', userInput.value);
+        });
+
+        function playGame(gameType) {
+            let name = userInput.value.trim() || 'Player_' + Math.floor(Math.random() * 900 + 100);
+            window.location.href = `/play?game_type=${gameType}&user=${encodeURIComponent(name)}`;
+        }
+
+        socket.on('lobby_update', (counts) => {
+            for (const [game, count] of Object.entries(counts)) {
+                const el = document.getElementById(`count-${game}`);
+                if (el) el.textContent = count;
+            }
+        });
+    </script>
+</body>
+</html>

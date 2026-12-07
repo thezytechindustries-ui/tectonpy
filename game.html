@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TectonPy - 3D Engine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body style="overflow: hidden; margin: 0;">
+    <!-- Top HUD -->
+    <div class="navbar" style="padding: 10px 20px; position: relative; z-index: 10;">
+        <div>
+            <a href="{{ url_for('index') }}" style="color: #bdbebe; text-decoration: none; margin-right: 15px;">⬅ Leave</a>
+            <strong id="game-title">{{ game_type }}</strong> | Playing as: <span style="color:#00b06f;">{{ username }}</span>
+        </div>
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <div id="game-hud-stats" style="font-weight: bold; color: #f1c40f;"></div>
+            <button id="mute-btn" onclick="toggleMute()" style="background:#393b3d; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer;">🔊 Sound ON</button>
+            <div>Players: <strong id="server-player-count">1</strong>/5</div>
+        </div>
+    </div>
+
+    <!-- Builder Sandbox Toolbar -->
+    <div id="builder-toolbar" style="display:none; background:#232527; padding:8px 20px; gap:10px; position: relative; z-index: 10;">
+        <button onclick="setColor('#e74c3c')" style="background:#e74c3c; width:30px; height:30px; border:none; border-radius:4px; cursor:pointer;"></button>
+        <button onclick="setColor('#3498db')" style="background:#3498db; width:30px; height:30px; border:none; border-radius:4px; cursor:pointer;"></button>
+        <button onclick="setColor('#2ecc71')" style="background:#2ecc71; width:30px; height:30px; border:none; border-radius:4px; cursor:pointer;"></button>
+        <button onclick="setColor('#f1c40f')" style="background:#f1c40f; width:30px; height:30px; border:none; border-radius:4px; cursor:pointer;"></button>
+        <button onclick="setColor('#9b59b6')" style="background:#9b59b6; width:30px; height:30px; border:none; border-radius:4px; cursor:pointer;"></button>
+        <span style="color:#bdbebe; font-size:14px; align-self:center; margin-left:10px;">Click to place 3D blocks • Shift+Click to break • Q/E to rotate camera</span>
+    </div>
+
+    <!-- Controls Hint -->
+    <div id="action-hint" style="display:none; background:#232527; padding:8px 20px; color:#bdbebe; font-size:14px; position: relative; z-index: 10;"></div>
+
+    <!-- Center Event / Winner Banner -->
+    <div id="banner-overlay" style="display:none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(25, 27, 29, 0.92); border: 2px solid #00b06f; padding: 25px 45px; border-radius: 12px; text-align: center; z-index: 20;">
+        <h1 id="banner-title" style="color: #00b06f; margin-bottom: 10px;"></h1>
+        <p id="banner-subtitle" style="color: #ffffff; font-size: 16px;"></p>
+    </div>
+
+    <!-- 3D WebGL Viewport -->
+    <div id="game-container" style="width: 100vw; height: calc(100vh - 95px);"></div>
+
+    <script>
+        const SERVER_ID = "{{ server_id }}";
+        const USERNAME = "{{ username }}";
+        const GAME_TYPE = "{{ game_type }}";
+    </script>
+    <script src="{{ url_for('static', filename='js/client.js') }}"></script>
+</body>
+</html>
